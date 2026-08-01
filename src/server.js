@@ -13,6 +13,7 @@ const requestRoutes = require("./routes/requestRoutes");
 
 const chatRoutes = require("./routes/chatRoutes");
 const railwayRoutes = require("./routes/railwayRoutes");
+const paymentRoutes = require("./routes/paymentRoutes");
 
 
 console.log("requestRoutes =", requestRoutes);
@@ -38,6 +39,7 @@ app.use("/api/requests", requestRoutes);
 app.use("/api/chat", chatRoutes);
 console.log("railwayRoutes =", railwayRoutes);
 app.use("/api/railway", railwayRoutes);
+app.use("/api/payment", paymentRoutes);
 
 // ==============================
 // Socket.io

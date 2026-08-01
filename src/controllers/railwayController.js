@@ -62,7 +62,27 @@ const getTrains = async (req, res) => {
   }
 };
 
+// =====================
+// Live Train Status
+// =====================
+const getLiveTrainStatus = async (req, res) => {
+  try {
+    const { number } = req.params;
+
+    const liveData =
+      await railwayService.getLiveTrainStatus(number);
+
+    res.json(liveData);
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to fetch live train status",
+      error: error.response?.data || error.message,
+    });
+  }
+};
+
 module.exports = {
   getStations,
   getTrains,
+  getLiveTrainStatus,
 };

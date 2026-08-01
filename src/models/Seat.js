@@ -32,6 +32,28 @@ const seatSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    trainName: {
+  type: String,
+  default: "",
+},
+
+ticketStatus: {
+  type: String,
+  enum: ["Confirmed", "Waiting", "RAC"],
+  default: "Confirmed",
+},
+
+seatMateStatus: {
+  type: String,
+  enum: ["Searching", "Matched"],
+  default: "Searching",
+},
+
+status: {
+  type: String,
+  enum: ["Upcoming", "Ongoing", "Completed", "Cancelled"],
+  default: "Upcoming",
+},
 
     userId: {
       type: mongoose.Schema.Types.ObjectId,

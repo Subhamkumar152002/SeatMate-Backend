@@ -10,22 +10,20 @@ router.post("/create", authMiddleware, async (req, res) => {
   try {
 
     console.log(req.body);
-   const {
+  const {
   trainNumber,
   departureStation,
   arrivalStation,
-  coach,
   seatNumber,
   travelDate,
   offerAmount,
 } = req.body;
 
 
-    const seat = new Seat({
+   const seat = new Seat({
   trainNumber,
   departureStation,
   arrivalStation,
-  coach,
   seatNumber,
   travelDate,
   offerAmount,
@@ -86,6 +84,33 @@ router.get("/my-seats", authMiddleware, async (req, res) => {
   }
 });
 
+// Get Single Seat
+router.get("/:id", authMiddleware, async (req, res) => {
+  try {
+    const seat = await Seat.findById(req.params.id);
+
+    if (!seat) {
+      return res.status(404).json({
+        message: "Seat not found",
+      });
+    }
+
+    if (seat.userId.toString() !== req.user.id) {
+      return res.status(403).json({
+        message: "Unauthorized",
+      });
+    }
+
+    res.status(200).json({
+      seat,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+});
+
 // Update Seat
 router.put("/:id", authMiddleware, async (req, res) => {
   try {
@@ -119,6 +144,8 @@ router.put("/:id", authMiddleware, async (req, res) => {
     });
   }
 });
+
+
 
 // Delete Seat
 router.delete("/:id", authMiddleware, async (req, res) => {

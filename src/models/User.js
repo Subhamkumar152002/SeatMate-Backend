@@ -13,14 +13,14 @@ const userSchema = new mongoose.Schema(
       unique: true,
     },
 
-   
+
 
     password: {
       type: String,
       required: true,
     },
 
-     email: {
+    email: {
       type: String,
       default: "",
     },
@@ -36,6 +36,27 @@ const userSchema = new mongoose.Schema(
     },
 
     lastSeen: {
+      type: Date,
+      default: null,
+    },
+    subscription: {
+      type: String,
+      enum: ["free", "premium"],
+      default: "free",
+    },
+
+    subscriptionPlan: {
+      type: String,
+      enum: ["free", "monthly", "quarterly", "yearly"],
+      default: "free",
+    },
+
+    subscriptionStartDate: {
+      type: Date,
+      default: null,
+    },
+
+    subscriptionExpiryDate: {
       type: Date,
       default: null,
     },

@@ -63,7 +63,30 @@ const getTrains = async () => {
   }
 };
 
+// ======================
+// Live Train Status
+// ======================
+const getLiveTrainStatus = async (trainNumber) => {
+  try {
+    const response = await axios.get(
+      `${BASE_URL}/v1/trains/${trainNumber}/live`,
+      {
+        headers: {
+          Authorization: `Bearer ${API_KEY}`,
+        },
+      }
+    );
+
+    return response.data;
+  } catch (error) {
+    console.log("Status =", error.response?.status);
+    console.log("Response =", error.response?.data);
+
+    throw error;
+  }
+};
 module.exports = {
   getStations,
   getTrains,
+  getLiveTrainStatus,
 };
